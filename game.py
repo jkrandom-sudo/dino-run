@@ -120,6 +120,9 @@ class DinoGame:
                 self.settings.set("initial_speed", SPEED_OPTIONS[(idx + 1) % len(SPEED_OPTIONS)])
             elif choice in ("b", "back", "0", "返"):
                 return
+            else:
+                self._print(self.t("unknown_input"))
+                self._ask(self.t("press_enter"))
 
     def show_scores(self) -> None:
         clear_screen()
@@ -161,9 +164,14 @@ class DinoGame:
                 if score > self.scoreboard.best:
                     self._print(self.t("new_high"))
                 self.scoreboard.add(name, score)
-                ans = self._ask(self.t("play_again")).lower()
-                if ans not in ("y", "yes", "是"):
-                    return
+                while True:
+                    ans = self._ask(self.t("play_again")).lower()
+                    if ans in ("y", "yes", "是"):
+                        break
+                    elif ans in ("n", "no", "否", "q", "quit", "退"):
+                        return
+                    else:
+                        self._print(self.t("unknown_input"))
         except QuitGame:
             return
 
